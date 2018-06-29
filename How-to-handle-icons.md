@@ -10,6 +10,5 @@
 * You can obtain one at http://mozilla.org/MPL/2.0/.
 */
 
-module.exports = () =>
-  replaceMe
+module.exports = () => replaceMeWithSvgCode
 ```
