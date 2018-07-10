@@ -2,7 +2,7 @@
 
 1. Optimize svg image via https://jakearchibald.github.io/svgomg/
 2. Make svg react safe via https://svg2jsx.herokuapp.com/
-3. Paste result into react component and save it as `name.js`
+3. Paste result into react component and save it as `name.tsx`
 
 ```
 /* This Source Code Form is subject to the terms of the Mozilla Public
