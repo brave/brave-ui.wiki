@@ -329,3 +329,35 @@ export const StyledBox = styled<Props, 'div'>('div')`
   border: 1px solid #fff; // group same property group together
 `
 ```
+
+### Use docs to reference types and props
+Useful as a quick-reference of component capabilities and code editors such as VSCode also add them as hints when you hover over a component.
+
+:x: BAD
+```jsx
+export interface SomeComponentProps {
+  testId?: string
+  children?: React.ReactNode
+}
+
+// what does this thing do??
+export default class SomeComponent extends React.PureComponent<SomeComponentProps, {}> {
+`
+```
+
+:heavy_check_mark: GOOD
+```jsx
+export interface SomeComponentProps {
+  testId?: string
+  children?: React.ReactNode
+}
+
+/**
+ * Some Component
+ * Quick summary of what this component do
+ * @prop {string} testId - the test id to be used for testing
+ * @prop {React.ReactNode} children - the child components/elements to be included
+ */
+export default class SomeComponent extends React.PureComponent<SomeComponentProps, {}> {
+`
+```
