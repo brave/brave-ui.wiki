@@ -178,6 +178,39 @@ export default class Test extends React.PureComponent<Props, {}> {
 }
 ```
 
+
+### Use docs to reference types and props
+Useful as a quick-reference of component capabilities and code editors such as VSCode also add them as hints when you hover over a component.
+
+:x: BAD
+```jsx
+export interface SomeComponentProps {
+  testId?: string
+  children?: React.ReactNode
+}
+
+// what does this thing do??
+export default class SomeComponent extends React.PureComponent<SomeComponentProps, {}> {
+`
+```
+
+:heavy_check_mark: GOOD
+```jsx
+export interface SomeComponentProps {
+  testId?: string
+  children?: React.ReactNode
+}
+
+/**
+ * Some Component
+ * Quick summary of what this component do
+ * @prop {string} testId - the test id to be used for testing
+ * @prop {React.ReactNode} children - the child components/elements to be included
+ */
+export default class SomeComponent extends React.PureComponent<SomeComponentProps, {}> {
+`
+```
+
 # Style files
 
 ### Styled component definition
@@ -327,37 +360,5 @@ export const StyledBox = styled<Props, 'div'>('div')`
   padding: 5px 0; // we don't need to write px for 0
   padding: 10px 5px; // we don't need to write bottom and left if they are the same as top and right
   border: 1px solid #fff; // group same property group together
-`
-```
-
-### Use docs to reference types and props
-Useful as a quick-reference of component capabilities and code editors such as VSCode also add them as hints when you hover over a component.
-
-:x: BAD
-```jsx
-export interface SomeComponentProps {
-  testId?: string
-  children?: React.ReactNode
-}
-
-// what does this thing do??
-export default class SomeComponent extends React.PureComponent<SomeComponentProps, {}> {
-`
-```
-
-:heavy_check_mark: GOOD
-```jsx
-export interface SomeComponentProps {
-  testId?: string
-  children?: React.ReactNode
-}
-
-/**
- * Some Component
- * Quick summary of what this component do
- * @prop {string} testId - the test id to be used for testing
- * @prop {React.ReactNode} children - the child components/elements to be included
- */
-export default class SomeComponent extends React.PureComponent<SomeComponentProps, {}> {
 `
 ```
