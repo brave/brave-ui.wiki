@@ -224,16 +224,18 @@ export const StyledDescription = styled.div`
 
 export const StyledSettingsIcon = styled.button`
   width: 20px;
+  height: ${(p: Props) => p.full ? '100%' : 'auto'};
 ` as any
 ```
 :heavy_check_mark: GOOD
 ```jsx
-export const StyledDescription = styled<Props, 'div'>('div')`
+export const StyledDescription = styled<{}, 'div'>('div')`
   width: 100%;
 `
 
 export const StyledSettingsIcon = styled<Props, 'button'>('button')`
   width: 20px;
+  height: ${p => p.full ? '100%' : 'auto'};
 `
 ``` 
 
