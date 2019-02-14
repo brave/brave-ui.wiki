@@ -18,7 +18,7 @@ We will still publish to `npm` for foundational `brave-ui` changes so that other
 3. **Core Beta branch to Brave UI Beta branch:** needs approval
 
 ## Feature-specific Components in Brave Core
-In Brave UI we have four branches consisting of `master` and the three equivalents of `beta`, `dev` and `nightly` in Brave Core. For naming convention we follow `brave-core-VERSION_TAG` so if something needs to land in Brave Core branch `0.58.x`, the Brave UI branch will be named `brave-core-0.58.x`. 
+In Brave UI we have three branches consisting of `master` and the two equivalents of `beta` and `dev` in Brave Core. For naming convention we follow `brave-core-VERSION_TAG` so if something needs to land in Brave Core branch `0.58.x`, the Brave UI branch will be named `brave-core-0.58.x`. 
 
 Author should target the `master` branch and once it has landed either the author or the reviewer should ask for uplift request (same mechanism as `brave-core`). It should then be cherry-picked using the commit sha i.e. `git cherry-pick -m 1 SHA`.
 
