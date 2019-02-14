@@ -2,7 +2,7 @@ Version branches in `brave-ui` will now match version branches in `brave-core` w
 
 **For more information:** [the Brave Release Schedule.](https://github.com/brave/brave-browser/wiki/Brave-Release-Schedule) 
 
-We will still publish to `npm` for core `brave-ui` changes so that other apps receive updates.
+We will still publish to `npm` for foundational `brave-ui` changes so that other apps receive updates.
 
 # Process
 
