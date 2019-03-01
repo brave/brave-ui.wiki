@@ -7,10 +7,9 @@ We will still publish to `npm` for foundational `brave-ui` changes so that other
 # Process
 
 ## Summary
-1. Merge brave-ui to master on approval
-2. Get uplift approval in `brave-ui` to release of choice (uplift approver must approve)
-3. Cherry-pick inside brave-ui repo to brave-core-0.VV.x branches
-4. Create multiple PRs on brave-core for each release branch, based on that release branch, to update package.json. List the changes in brave-ui since the previous `package.json` dependency update.
+1. Merge `brave-ui` PR to master on approval
+2. Cherry-pick inside brave-ui repo to brave-core-0.VV.x branches
+3. Create PR within `brave-core` for each release branch, based on that release branch, to update package.json.
 
 ## Approvals
 1. **Core Master to brave-ui master:** needs approval
