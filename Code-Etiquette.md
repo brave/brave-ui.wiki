@@ -1,8 +1,9 @@
-# React
-### Default props
-With TypeScript 3.0 we got default props, so now we don't need to add fallbacks anymore.
+## Default props
 
-:x: BAD
+With TypeScript 3.0 we now have default props and don't need to add fallbacks anymore.
+
+#### :x: Bad
+
 ```jsx
 interface Props {
   size?: 'big' | 'small'
@@ -18,8 +19,11 @@ export default class Test extends React.PureComponent<Props, {}> {
     )
   }
 }
+
 ```
-:heavy_check_mark: GOOD
+
+#### :heavy_check_mark: Good
+
 ```jsx
 interface Props {
   size?: 'big' | 'small'
@@ -43,9 +47,11 @@ export default class Test extends React.PureComponent<Props, {}> {
 ```
 
 ### Use data attr vs id
-Because component could use more then one test id, we should be always using data-test-id vs id via prop.
 
-:x: BAD
+Because components can use more than one `test-id`, we should be always using data-test-id vs id via `prop`.
+
+#### :x: Bad
+
 ```jsx
 interface Props {
   id?: string
@@ -64,7 +70,8 @@ export default class Test extends React.PureComponent<Props, {}> {
 }
 ```
 
-:heavy_check_mark: GOOD
+#### :heavy_check_mark: Good
+
 ```jsx
 export default class Test extends React.PureComponent<Props, {}> {
   render () {
@@ -80,7 +87,8 @@ export default class Test extends React.PureComponent<Props, {}> {
 ### Bindings
 Sometimes we need to bind a function to the current scope so that we have access to props, state, etc. To simplify things we can use arrow function and we get component scope for free.
 
-:x: BAD
+#### :x: Bad
+
 ```jsx
 interface Props {
   onClick: (event: React.MouseEvent<HTMLDivElement>) => void
@@ -108,7 +116,8 @@ export default class Test extends React.PureComponent<Props, {}> {
   }
 }
 ```
-:heavy_check_mark: GOOD
+#### :heavy_check_mark: Good
+
 ```jsx
 interface Props {
   onClick: (event: React.MouseEvent<HTMLDivElement>) => void
@@ -132,57 +141,32 @@ export default class Test extends React.PureComponent<Props, {}> {
 }
 ```
 
-### Exporting
-Sometimes we need to export a lot of things in the component. We should be inline exports and not just exporting everything at the end.
+### Export Components Inline
 
-:x: BAD
+#### :x: Bad
+
 ```jsx
-interface ButtonTheme {
+const Button = {
   ...
 }
 
-interface ButtonProps {
-  ...
-}
-
-interface Props {
-  ...
-}
-
-class Test extends React.PureComponent<Props, {}> {
-  ...
-}
-
-export {
-  ButtonTheme,
-  ButtonProps
-}
-export default Text
+export { Button }
 ```
-:heavy_check_mark: GOOD
+
+#### :heavy_check_mark: Good
+
 ```jsx
-export interface ButtonTheme {
-  ...
-}
-
-export interface ButtonProps {
-  ...
-}
-
-interface Props {
-  ...
-}
-
-export default class Test extends React.PureComponent<Props, {}> {
-  ...
+export const Button {
+...
 }
 ```
 
+### Use Docs to Reference Type and Props
 
-### Use docs to reference types and props
 Useful as a quick-reference of component capabilities and code editors such as VSCode also add them as hints when you hover over a component.
 
-:x: BAD
+#### :x: Bad
+
 ```jsx
 export interface SomeComponentProps {
   testId?: string
@@ -194,7 +178,8 @@ export default class SomeComponent extends React.PureComponent<SomeComponentProp
 `
 ```
 
-:heavy_check_mark: GOOD
+#### :heavy_check_mark: Good
+
 ```jsx
 export interface SomeComponentProps {
   testId?: string
@@ -203,7 +188,7 @@ export interface SomeComponentProps {
 
 /**
  * Some Component
- * Quick summary of what this component do
+ * Quick summary of what this component does
  * @prop {string} testId - the test id to be used for testing
  * @prop {React.ReactNode} children - the child components/elements to be included
  */
@@ -216,7 +201,8 @@ export default class SomeComponent extends React.PureComponent<SomeComponentProp
 ### Styled component definition
 When you create simple html element you should define type and props, so that we have TS power.
 
-:x: BAD
+#### :x: Bad
+
 ```jsx
 export const StyledDescription = styled.div`
   width: 100%;
@@ -227,7 +213,9 @@ export const StyledSettingsIcon = styled.button`
   height: ${(p: Props) => p.full ? '100%' : 'auto'};
 ` as any
 ```
-:heavy_check_mark: GOOD
+
+#### :heavy_check_mark: Good
+
 ```jsx
 export const StyledDescription = styled<{}, 'div'>('div')`
   width: 100%;
@@ -239,10 +227,10 @@ export const StyledSettingsIcon = styled<Props, 'button'>('button')`
 `
 ``` 
 
-### Conditional css values
-We want to have more readable/clear code, less code
+### Conditional CSS Values
 
-:x: BAD
+#### :x: Bad
+
 ```jsx
 export const StyledText = styled<Props, 'span'>('span')`
   ${(p: Props) => {
@@ -251,113 +239,27 @@ export const StyledText = styled<Props, 'span'>('span')`
         padding-top: 2px;
       `
     }
-    return css`
-      padding-top: 1px;
-    `
-  }};
+}
 `
 ```
-:heavy_check_mark: GOOD
+
+#### :heavy_check_mark: Good
+
 ```jsx
 export const StyledText = styled<Props, 'span'>('span')`
   padding-top: ${(p:Props) => p.size === 'big' ? '2px' : '1px'};
 `
 ```
 
-:x: BAD
-```jsx
-export const StyledBox = styled<Props, 'span'>('span')`
-  display: flex;
-  flex-basis: ${(p: Props) => p.size === 'big' ? '24px' : '18px'};
-  width: ${(p: Props) => p.size === 'big' ? '24px' : '18px'};
-  height: ${(p: Props) => p.size === 'big' ? '24px' : '18px'};
-  border: 1px solid #D1D1DB;
-  color: ${(p: Props) => p.type === 'dark' ? '#A1A8F2' : '696FDC'};
-  margin-right: ${(p: Props) => p.size === 'big' ? '17px' : '12px'};
-  
-  ${(p: Props) => {
-    if (p.selected) {
-      if (p.type === 'dark') {
-        return css`
-            border: 1px solid #696FDC;
-          `
-      }
-      return css`
-          border: 1px solid #A1A8F2;
-        `
-    }
-  
-    if (p.disabled) {
-      if (p.type === 'dark') {
-        return css`
-            border: 1px solid #686978;
-          `
-      }
-      return css`
-          border: 1px solid #EBECF0;
-        `
-    }
-  }}
-`
-```
-:heavy_check_mark: GOOD
-```jsx
-const getBox = (p: Props) => {
-  let size = 18
-  let borderColor = '#D1D1DB'
-  let color = '#696FDC'
-  let spacing = 12
-  if (p.size === 'big') {
-    size = 24
-    spacing = 17
-  }
-
-  if (p.type === 'dark') {
-    color = '#A1A8F2'
-  }
-
-  if (p.selected) {
-    borderColor = p.type === 'dark' ? '#696FDC' : '#A1A8F2'
-  }
-
-  if (p.disabled) {
-    borderColor = p.type === 'dark' ? '#686978' : '#EBECF0'
-  }
-
-  return css`
-    flex-basis: ${size}px;
-    width: ${size}px;
-    height: ${size}px;
-    border: 1px solid ${borderColor};
-    color: ${color};
-    margin-right: ${spacing}px;
-  `
-}
-
-export const StyledBox = styled<Props, 'div'>('div')`
-  display: flex;
-  ${getBox};
-`
-```
 
 ### Less code is better
+
 We need to remove as much redundant code as possible. Result of this will be a smaller bundle.
 
-:x: BAD
-```jsx
-export const StyledBox = styled<Props, 'div'>('div')`
-  padding: 5px 0 0 0;
-  padding: 5px 0px;
-  padding: 10px 5px 10px 5px;
-  border-width: 1px;
-  border-color: #fff;
-  border-style: solid;
-`
-```
+#### :heavy_check_mark: Good
 
-:heavy_check_mark: GOOD
-```jsx
-export const StyledBox = styled<Props, 'div'>('div')`
+```
+export const StyledBox = styled.div`
   padding: 5px 0 0; // we can remove the last 0 because it's the same as right
   padding: 5px 0; // we don't need to write px for 0
   padding: 10px 5px; // we don't need to write bottom and left if they are the same as top and right
